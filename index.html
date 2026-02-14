@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Only For You ❤️</title>
+
+  <style>
+    :root {
+      --pink: #ff4d6d;
+      --light: #ffb6c1;
+      --bg: #fff0f3;
+    }
+
+    /* ===== BODY ===== */
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe6eb, #fff);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* ===== FLOATING HEARTS ===== */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear forwards;
+      pointer-events: none;
+      opacity: .7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) scale(.8);
+        opacity: 1;
+      }
+
+      to {
+        transform: translateY(-110vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* ===== CONTAINER ===== */
+    .container {
+      background: white;
+      width: 100%;
+      max-width: 550px;
+      padding: 1rem;
+      border-radius: 25px;
+      text-align: center;
+      border: 6px solid var(--light);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, .2);
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===== TITLES ===== */
+    h1 {
+      color: #5a2a2a
+    }
+
+    p {
+      color: #666
+    }
+
+    /* ===== BUTTONS ===== */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    #yes {
+      background: var(--pink);
+      color: white;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 109, .5)
+      }
+
+      70% {
+        box-shadow: 0 0 0 18px rgba(255, 77, 109, 0)
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(255, 77, 109, 0)
+      }
+    }
+
+    #no {
+      background: #6c8cff;
+      color: white;
+    }
+
+    .hidden {
+      display: none
+    }
+
+    /* ===== GIFT STRIP ===== */
+    .gift-strip {
+      display: flex;
+      gap: 18px;
+      margin-top: 30px;
+    }
+
+    .romantic-card {
+      flex: 1;
+      background: linear-gradient(145deg, #fff, #ffe6eb);
+      border-radius: 25px;
+      padding: 20px 10px;
+      cursor: pointer;
+      box-shadow: 0 15px 30px rgba(255, 77, 109, .25);
+      position: relative;
+      overflow: hidden;
+      transition: .45s;
+    }
+
+    .romantic-card:hover {
+      transform: translateY(-10px) scale(1.06);
+    }
+
+    .romantic-card .icon {
+      font-size: 40px;
+      animation: heartbeat 1.6s infinite;
+    }
+
+    @keyframes heartbeat {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.2)
+      }
+    }
+
+    .romantic-card h3 {
+      margin: 20px 0 4px;
+      color: #5a2a2a;
+    }
+
+    .romantic-card p {
+      font-size: .6rem;
+      font-style: italic;
+    }
+/* ===== PAGE SCROLL FIX ===== */
+.page {
+  text-align: center;
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+/* Smooth scrollbar */
+.page::-webkit-scrollbar {
+  width: 6px;
+}
+.page::-webkit-scrollbar-thumb {
+  background: var(--pink);
+  border-radius: 10px;
+}
+
+#letterPage p {
+  text-align: left;
+  line-height: 1.7;
+  font-size: 15px;
+  padding: 10px 15px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+
+
+    /* ===== GALLERY ===== */
+    .gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+
+   .gallery img {
+  width: 100%;
+  height: 180px;          /* bigger images */
+  border-radius: 18px;
+  object-fit: cover;
+  transition: 0.4s;
+}
+
+/* Romantic hover effect */
+.gallery img:hover {
+  transform: scale(1.08);
+}
+
+
+    /* ===== MOBILE ===== */
+    @media(max-width:500px) {
+      .gift-strip {
+        flex-direction: column
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- ASK PAGE -->
+    <div id="ask" class="page">
+      <h1 id="text"></h1>
+      <p>Will you be my forever
+        ? 💍</p>
+
+      <div class="buttons">
+        <button id="yes" onclick="celebrate()">YES 💖</button>
+        <button id="no" onmouseover="run()" onclick="nope()">NO 😢</button>
+      </div>
+    </div>
+
+    <!-- WIN PAGE -->
+    <div id="win" class="page hidden">
+      <h1>WE DID IT 💕</h1>
+      <p>You’re mine forever 💍</p>
+
+      <div class="gift-strip">
+        <div class="romantic-card" onclick="openQuiz()">
+          <div class="icon">💘</div>
+          <h3>Love Quiz</h3>
+          <p>Answer with heart</p>
+        </div>
+
+        <div class="romantic-card" onclick="openLetter()">
+          <div class="icon">💌</div>
+          <h3>Love Letter</h3>
+          <p>Just for you</p>
+        </div>
+
+        <div class="romantic-card" onclick="openGallery()">
+          <div class="icon">🖼️</div>
+          <h3>Memories</h3>
+          <p>Our moments</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div id="quizPage" class="page hidden">
+      <h1>Romantic Quiz 💖</h1>
+      <p id="quizQ"></p>
+      <button onclick="answer()">Next 💕</button>
+      <br><br>
+      <button onclick="back()">⬅ Back</button>
+    </div>
+
+    <!-- LETTER -->
+    <div id="letterPage" class="page hidden">
+      <h1>For You 💌</h1>
+      <p>
+        My love,<br><br>
+        Jab maine tumhe dekha, jab tum Delhi se Jodhpur aayi thi aur apni badi sister ke saath Pali bus me aayi thi, tab
+        main car leke bus stand gaya tha tum logon ko pickup karne. Tum gadi me bethe, maine salam kiya, par sach kahun
+        to main tumhe thik se dekh bhi nahi paaya. Us waqt shayad mujhe khud nahi pata tha ki wahi pehli nazar kitni
+        important hone wali hai.
+
+        Uske baad main ghar aaya aur apne room me jaakar beth gaya, aur tum meri behen ke room me thi. Phir tum logon ne
+        mujhe bulaya ki aap bhi hamare saath betho. Main thodi der saath betha, phir wapas apne room me aa gaya.Phir hum
+        Pali me mela ghumne gaye. Us din sab kuch normal lag raha tha, par mere liye kuch alag tha. Tum mere saamne thi,
+        paas thi, aur bina kuch kahe bhi thodi thodi baat hone lagi. Wo chhoti chhoti baatein, saath chalna, aas-paas
+        logon ka shor... sab ke beech mujhe sirf tum dikh rahi thi. Shayad uss waqt mujhe khud nahi pata tha, par wahi
+        se tum mere liye khaas hone lagi thi.Phir hum Indiabulls gaye ghumne, aur Soni bhi saath me tha. Main hamesha ki
+        tarah tumhari photos leta raha, par sach ye tha ki mere dil me bhi tha ki main tumhare saath ek photo loon. Par
+        main nahi chahta tha ki tumhe lage main zabardasti kar raha hoon ya over-fill kar raha hoon. Isliye main chup
+        raha, bas apne dil ki baat dil me hi rakhi.
+
+        Aur shayad tumne bina kahe hi wo baat mehsoos kar li, kyunki tumne khud mujhe bola, "aap bhi lo mere saath
+        photo."
+
+        Us pal laga jaise tumne mere dil ki baat sun li ho. Aur wahi hamari pehli photo bani... jo mere liye sirf photo
+        nahi, ek ehsaas ban gayi.Phir hum D Mart gaye the, sirf main aur tum. Wahan bas shuttle lene ka kaam tha, par
+        mere liye wo waqt bohot khaas tha. Tum mere saath thi, bina kisi aur ke, aur uss chhoti si jagah me bhi mujhe
+        sukoon mil raha tha. Akele me thodi baat hui, bina shor ke, bina kisi ko dekhe. Tumne bataya ki jab tum
+        frustrate hoti ho, to anime dekh leti ho. Maine tumhe samjhaya ki apni problems share kiya karo, dil halka hota
+        hai, stress kam hota hai. Tumne mujhe dekha aur kaha, "haan, abse karungi, tumhe sab bataungi." Us pal mujhe
+        laga jaise tumne sirf meri baat nahi, mera
+
+        saath bhi maan liya ho.Last day jab tumne mere liye Kinder Joy le rakha tha aur chhutti ke time mujhe diya, uss
+        pal jo feel mujhe hui, wo aaj tak kisi aur ne mujhe feel nahi karayi. Wo chhoti si cheez nahi thi mere liye, wo
+        tumhari care thi, tumhara khayal tha. Jaate waqt sab photos le rahe the, aur tumne mujhe phir bola, "tum bhi lo
+        mere saath." Aur wahi wo photo bani jo aaj bhi mere liye sabse khaas hai.
+
+        Main din-raat uss photo ko dekhta rehta hoon. College me bhi jab us jagah se guzarta hoon, wo place mere liye
+        bohot important ho jata hai. Wahan jaakar mujhe lagta hai jaise hum dono phir ussi pal me aa gaye ho. Us waqt jo
+        ehsaas tha, jo sukoon tha, jo nazar me baat thi... mujhe lagta hai wahi pal mere liye sab kuch tha.Jab hum ghar
+        aa gaye aur tum Jodhpur se bus me
+
+        Delhi ke liye nikal gayi, tab mujhe pehli baar samajh aaya ki kisi ka jaana itna bhaari bhi lag sakta hai. Bus
+        chal rahi thi, par mera dil wahi ruk gaya tha jahan humne aakhri baar saath baat ki thi. Thodi der baad tumhara
+        message aaya, "main tumhe bohot miss kar rahi hoon." Us ek message ne meri saari thakaan aur dard dono jaga
+        diye. Maine reply kiya, "haan, main bhi bohot miss kar raha hoon," par sach ye hai ki jo miss mujhe ho rahi thi,
+        wo shabdon
+
+        me aa hi nahi sakti thi.
+
+        Wo hamari last meeting thi, par us pal mujhe laga tha ye sirf ek chhota sa break hai. Mujhe nahi pata tha ki ye
+        yaadein itni gehri ho jayengi. Aaj bhi jab main aankhen band karta hoon, to wahi safar, wahi baatein, aur
+        tumhara wo "miss you" mere dil me phir se zinda ho jata hai. Shayad doori aa gayi, par us last meeting ka pyaar
+        aaj bhi wahi ka wahi hai... bilkul
+
+        zinda. ❤️
+      </p>
+      <button onclick="back()">⬅ Back</button>
+    </div>
+
+    <div id="photoPage" class="page hidden">
+      <h1>Our Memories 🥰</h1>
+      <div class="gallery">
+        <img src="img.1.jpeg">
+        <img src="img.2.jpeg">
+        <img src="img.3.jpeg">
+        <img src="img.jpg4.jpeg">
+        <img src="img.jpg5.jpeg">
+        <img src="img.6.jpeg">
+
+      </div>
+      <button onclick="back()">⬅ Back</button>
+    </div>
+
+
+  </div>
+
+  <script>
+    /* TYPING EFFECT */
+    const msg = "Hey Love… Will   you   be  Valentine? 🥺❤️";
+    let i = 0;
+    function type() {
+      if (i < msg.length) {
+        text.innerText += msg[i++];
+        setTimeout(type, 70);
+      }
+    }
+    type();
+
+    /* NO BUTTON DRAMA */
+    let noCount = 0;
+    function nope() {
+      noCount++;
+      text.innerText = "Pleaseeee 🥺💔";
+      yes.style.transform = `scale(${1 + noCount * .2})`;
+    }
+    function run() {
+      if (noCount > 1) {
+        no.style.position = "absolute";
+        no.style.left = Math.random() * 80 + "%";
+        no.style.top = Math.random() * 80 + "%";
+      }
+    }
+
+    /* NAVIGATION */
+    function hideAll() {
+      ask.classList.add("hidden");
+      win.classList.add("hidden");
+      quizPage.classList.add("hidden");
+      letterPage.classList.add("hidden");
+      photoPage.classList.add("hidden");
+    }
+
+    function celebrate() {
+      hideAll();
+      win.classList.remove("hidden");
+    }
+
+    /* QUIZ */
+    const questions = [
+      "Do you love me? 💕",
+      "Forever together? 💍",
+      "You’re happy with me? 😊"
+    ];
+    let q = 0;
+
+    function openQuiz() {
+      hideAll();
+      quizPage.classList.remove("hidden");
+      q = 0;
+      quizQ.innerText = questions[q];
+    }
+    function answer() {
+      q++;
+      quizQ.innerText = questions[q] || "You passed with full love 💖";
+    }
+
+    /* OTHER PAGES */
+    function openLetter() { hideAll(); letterPage.classList.remove("hidden") }
+    function openGallery() { hideAll(); photoPage.classList.remove("hidden") }
+    function back() { hideAll(); win.classList.remove("hidden") }
+
+    /* HEART BACKGROUND */
+    function createHeart() {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.innerText = Math.random() > 0.5 ? "💖" : "💗";
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 14 + Math.random() * 20 + "px";
+      h.style.animationDuration = 4 + Math.random() * 3 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 7000);
+    }
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+
+</html>
